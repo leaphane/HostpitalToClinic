@@ -1,5 +1,6 @@
 package com.hospital.HospitalToClinic.config;
 
+import com.hospital.HospitalToClinic.security.JwtAuthFilter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
