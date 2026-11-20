@@ -6,10 +6,10 @@ import org.springframework.web.bind.annotation.*;
 @RestControllerAdvice
 public class ExceptionsHandler {
 
-    @ExceptionHandler(CategoryNotFoundException.class)
-    public Response<String> categoryNotFound(CategoryNotFoundException ex){
+    @ExceptionHandler(NotFoundException.class)
+    public Response<String> categoryNotFound(NotFoundException ex){
 
-        return Response.error(404, ex.getMessage());// gets the message thrown by the specific exception from the service and returns it with a not found
+        return Response.error(404, ex.getMessage());
 
     }
     @ExceptionHandler(ConflictException.class)
