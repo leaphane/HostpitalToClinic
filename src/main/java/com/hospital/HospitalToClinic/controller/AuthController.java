@@ -4,14 +4,17 @@ import com.hospital.HospitalToClinic.entity.UserRepo;
 import com.hospital.HospitalToClinic.entity.Users;
 import com.hospital.HospitalToClinic.exeptions.ConflictException;
 import com.hospital.HospitalToClinic.response.Response;
+import com.hospital.HospitalToClinic.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-
+@RestController
+@RequestMapping("/api/auth")
 public class AuthController {
-
 
     @Autowired
     private UserRepo userRepo;
@@ -19,18 +22,13 @@ public class AuthController {
     @Autowired
     private PasswordEncoder encoder;
 
+    @Autowired
+    private UserService userService;
 
     @PostMapping("/signup")
     public Response<Users> registerUser(@RequestBody Users user) throws ConflictException {
 
-        if (userRepo.existsByUsername(user.getUsername())) {
-
-          throw new ConflictException("User already exists");
-
-        }
-
-        Users newUser = new Users(user.getUsername(), user.getName(), user.getUsername(), user.getEmail(),
-                encoder.encode(user.getPasswordHash()), user.getRole() );
+        Users newUser = userService.registerUser(user);
 
         userRepo.save(newUser);
         return Response.success("User Registered successfully", newUser);
