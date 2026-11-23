@@ -1,6 +1,8 @@
 package com.hospital.HospitalToClinic.exeptions;
 import com.hospital.HospitalToClinic.response.Response;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.annotation.*;
 
 @RestControllerAdvice
@@ -17,4 +19,10 @@ public class ExceptionsHandler {
         return Response.error(409, ex.getMessage());
     }
 
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<Response<Void>> handleBadCredentials(BadCredentialsException ex) {
+
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(Response.error(401, ex.getMessage()));
+    }
 }

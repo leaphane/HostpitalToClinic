@@ -32,6 +32,19 @@ public class UserService {
                 encoder.encode(user.getPasswordHash()), user.getRole()));// check how the body looks???
 
     }
+    public LoginResponseDTO getUser(LoginReqDTO request) {
 
+        Users user = userRepo.findByUsername(request.getUsername())
+                .orElseThrow(() -> new BadCredentialsException("Invalid username or password"));
+
+        // Check whether the supplied password matches the stored hash
+        if (!encoder.matches(request.getPassword(), user.getPasswordHash())) {
+            throw new BadCredentialsException("Invalid username or password");
+        }
+
+        // Generate JWT
+
+
+    }
 
 }
