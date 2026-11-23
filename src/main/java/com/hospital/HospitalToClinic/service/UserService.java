@@ -7,6 +7,7 @@ import com.hospital.HospitalToClinic.entity.Users;
 import com.hospital.HospitalToClinic.exeptions.ConflictException;
 import com.hospital.HospitalToClinic.exeptions.NotFoundException;
 import com.hospital.HospitalToClinic.response.Response;
+import com.hospital.HospitalToClinic.security.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -21,6 +22,9 @@ public class UserService {
     @Autowired
     private PasswordEncoder encoder;
 
+    @Autowired
+    private JwtUtil jwtUtil;
+
     public Users registerUser(Users user) {
 
         if (userRepo.existsByUsername(user.getUsername()).isPresent()) {
@@ -34,7 +38,8 @@ public class UserService {
     }
     public LoginResponseDTO getUser(LoginReqDTO request) {
 
-        Users user = userRepo.findByUsername(request.getUsername())
+        String username = request.getUsername();
+        Users user = userRepo.findByUsername(username)
                 .orElseThrow(() -> new BadCredentialsException("Invalid username or password"));
 
         // Check whether the supplied password matches the stored hash
@@ -43,7 +48,10 @@ public class UserService {
         }
 
         // Generate JWT
+        String role = user.getRole();
+        String token = jwtUtil.generateToken(username, role);
 
+        return new LoginResponseDTO(token,username,role);
 
     }
 

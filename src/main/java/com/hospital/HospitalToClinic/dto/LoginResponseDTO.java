@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 public class LoginResponseDTO {
 
     private String token;
-    private String tokenType = "Bearer";
+    //private String tokenType = "Bearer";
     private String username;
     private String role;
 
