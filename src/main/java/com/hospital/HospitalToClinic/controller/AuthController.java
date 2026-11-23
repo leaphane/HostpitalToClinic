@@ -1,5 +1,7 @@
 package com.hospital.HospitalToClinic.controller;
 
+import com.hospital.HospitalToClinic.dto.LoginReqDTO;
+import com.hospital.HospitalToClinic.dto.LoginResponseDTO;
 import com.hospital.HospitalToClinic.entity.UserRepo;
 import com.hospital.HospitalToClinic.entity.Users;
 import com.hospital.HospitalToClinic.exeptions.ConflictException;
@@ -25,12 +27,22 @@ public class AuthController {
     @Autowired
     private UserService userService;
 
-    @PostMapping("/signup")
+
+    @PostMapping("/login")
+    public Response<LoginResponseDTO> loginUser(@RequestBody LoginReqDTO loginReq) {
+
+        LoginResponseDTO loginResponse =  userService.getUser(loginReq);
+
+        return Response.success("User logged in successfully", loginResponse);// i don't think that is it neccessry to return but check during testing
+    }
+
+
+    @PostMapping("/logout")
     public Response<Users> registerUser(@RequestBody Users user) throws ConflictException {
 
         Users newUser = userService.registerUser(user);
 
-        userRepo.save(newUser);
         return Response.success("User Registered successfully", newUser);
     }
+
 }
