@@ -45,4 +45,6 @@ public class AuthController {
         return Response.success("User Registered successfully", newUser);
     }
 
+
+
 }
