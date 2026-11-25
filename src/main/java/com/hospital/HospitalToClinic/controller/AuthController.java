@@ -56,9 +56,10 @@ public class AuthController {
         //returns a list of nearby clinics
     }
     //and again since this is so secure, autofill straight from the db,(things like the doctors;s im what waht number)
-
+// and add for an instance like this one where i had multiple appointment dates
 
 
 //the other department's repoonsibility could be that they make sure that they nhave the medication instock to send to the hospital
-
+// organise the endpoint(forms and clinic should be in one class)
+    //make the admin endpoints to add/remove/change info people to the system
 }
