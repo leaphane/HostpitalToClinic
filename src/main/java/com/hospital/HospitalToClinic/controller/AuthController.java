@@ -10,10 +10,7 @@ import com.hospital.HospitalToClinic.response.Response;
 import com.hospital.HospitalToClinic.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -54,6 +51,12 @@ public class AuthController {
 
 
     }
+    @GetMapping("/clinics")
+    public Response<?> listOfClinics(){
+        //returns a list of nearby clinics
+    }
+    //and again since this is so secure, autofill straight from the db,(things like the doctors;s im what waht number)
+
 
 
 //the other department's repoonsibility could be that they make sure that they nhave the medication instock to send to the hospital
