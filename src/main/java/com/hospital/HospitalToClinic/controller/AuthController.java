@@ -1,5 +1,6 @@
 package com.hospital.HospitalToClinic.controller;
 
+import com.hospital.HospitalToClinic.dto.FormInfoDTO;
 import com.hospital.HospitalToClinic.dto.LoginReqDTO;
 import com.hospital.HospitalToClinic.dto.LoginResponseDTO;
 import com.hospital.HospitalToClinic.entity.UserRepo;
@@ -44,7 +45,17 @@ public class AuthController {
 
         return Response.success("User Registered successfully", newUser);
     }
+    @PostMapping("/form")
+    public Response<FormInfoDTO> reffInfo(@RequestBody FormInfoDTO formInfoDTO )//specific queue for each clinic appointment and the clinic the pharmarcy and the what what control within the hospital
+    {
+        // the service class is gonna try catch and that where netlify will comes in when it fails to send to the queues
+        // and have a way it gonna compensate just incase it fails to notify the systems
+        // and the format we are sending the info in is anther thing to think about
 
 
+    }
+
+
+//the other department's repoonsibility could be that they make sure that they nhave the medication instock to send to the hospital
 
 }
