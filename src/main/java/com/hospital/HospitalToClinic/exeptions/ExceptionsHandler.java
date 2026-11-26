@@ -29,7 +29,7 @@ public class ExceptionsHandler {
     }
     @ExceptionHandler(IOException.class)
     public ResponseEntity<Response<Void>> handleIOException(IOException ex){
-        return ResponseEntity.status(503).body(Response.error(503,ex.getMessage()));
+        return ResponseEntity.status(503).body(Response.error(503,"File not found"));
         //send to queue
     }
 
