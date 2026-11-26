@@ -25,6 +25,10 @@ public class HealthcareController {
         return Response.success("Clinic names", clinicService.getClinicNames());
     }
     // Hospitals endpoints
+    @GetMapping("/hospitals")
+    public Response<List<String>> getHospitals() throws IOException {
 
+        return Response.success("Hospital names", clinicService.getHospitalNames());
+    }
 
 }
