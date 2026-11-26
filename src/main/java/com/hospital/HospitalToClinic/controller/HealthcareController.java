@@ -1,11 +1,11 @@
 package com.hospital.HospitalToClinic.controller;
 
+import com.hospital.HospitalToClinic.dto.FormInfoDTO;
 import com.hospital.HospitalToClinic.response.Response;
 import com.hospital.HospitalToClinic.service.ClinicService;
+import com.hospital.HospitalToClinic.service.FormReqService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
 import java.util.List;
@@ -16,7 +16,20 @@ public class HealthcareController {
 
     @Autowired
     private ClinicService clinicService;
+
+    @Autowired
+    private FormReqService formReqService;
     // Forms endpoints
+
+    @PostMapping("/ form")
+    private Response<Void> formInfo(@RequestBody FormInfoDTO formInfoDTO)
+    {
+        formReqService.sendFormInfo(formInfoDTO);
+        return Response.success("Refferal sent", null);
+    }
+//    @GetMapping("/form"){ //consider quiry params
+//
+//    }
 
     // Clinics endpoints
     @GetMapping("/clinics")
@@ -31,4 +44,4 @@ public class HealthcareController {
         return Response.success("Hospital names", clinicService.getHospitalNames());
     }
 
-}
+}//you gonna use the dlq to trigger a retry and have a timer for how long the msg sits there without being consumed then we gonna have a neflify notify now
