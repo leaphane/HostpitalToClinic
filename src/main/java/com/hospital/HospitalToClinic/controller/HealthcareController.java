@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.io.IOException;
 import java.util.List;
 
 @RestController
@@ -19,7 +20,7 @@ public class HealthcareController {
 
     // Clinics endpoints
     @GetMapping("/clinics")
-    public Response<List<String>> getClinics() {
+    public Response<List<String>> getClinics() throws IOException {
 
         return Response.success("Clinic names", clinicService.getClinicNames());
     }
