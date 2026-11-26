@@ -5,6 +5,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.IOException;
+
 @RestControllerAdvice
 public class ExceptionsHandler {
 
@@ -25,4 +27,10 @@ public class ExceptionsHandler {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                 .body(Response.error(401, ex.getMessage()));
     }
+    @ExceptionHandler(IOException.class)
+    public ResponseEntity<Response<Void>> handleIOException(IOException ex){
+        return ResponseEntity.status(503).body(Response.error(503,ex.getMessage()));
+        //send to queue
+    }
+
 }
