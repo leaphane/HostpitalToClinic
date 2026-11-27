@@ -12,7 +12,7 @@ public class LoginResponseDTO {
 
     @NonNull
     private String token;
-    //private String tokenType = "Bearer";
+    private final String tokenType = "Bearer";
     @NonNull
     private String username;
     @NonNull

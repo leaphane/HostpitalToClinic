@@ -32,7 +32,7 @@ public class AuthController {
       boolean isBearertokenPresent = userService.logoutUser(request);
 
       if(!isBearertokenPresent){
-          return ResponseEntity.badRequest().body(Response.error(400, "Missing bearer token");
+          return ResponseEntity.badRequest().body(Response.error(400, "Missing bearer token"));
       }
       return ResponseEntity.ok(Response.success("Logged out successfully", null));
 

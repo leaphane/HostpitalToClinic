@@ -1,10 +1,14 @@
 package com.hospital.HospitalToClinic.controller;
 
 import com.hospital.HospitalToClinic.dto.FormInfoDTO;
+import com.hospital.HospitalToClinic.entity.UserRepo;
+import com.hospital.HospitalToClinic.entity.Users;
 import com.hospital.HospitalToClinic.response.Response;
 import com.hospital.HospitalToClinic.service.ClinicService;
-import com.hospital.HospitalToClinic.service.FormReqService;
+import com.hospital.HospitalToClinic.service.FormService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.neo4j.Neo4jProperties;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
@@ -18,18 +22,24 @@ public class HealthcareController {
     private ClinicService clinicService;
 
     @Autowired
-    private FormReqService formReqService;
+    private FormService formService;
     // Forms endpoints
+    @Autowired
+    private UserRepo userRepo;
 
-    @PostMapping("/ form")
-    private Response<Void> formInfo(@RequestBody FormInfoDTO formInfoDTO)
+    @PostMapping("/form")
+    private Response<Void> formInfo(@RequestBody @Valid FormInfoDTO formInfoDTO)
     {
-        formReqService.sendFormInfo(formInfoDTO);
+        formService.sendFormInfo(formInfoDTO);
         return Response.success("Refferal sent", null);
     }
-//    @GetMapping("/form"){ //consider quiry params
-//
-//    }
+   @GetMapping("/form")
+   private Response<FormInfoDTO> autoFillFields(Neo4jProperties.Authentication authentication)
+   {
+     Users user = userRepo.findByUsername(authentication.getUsername()).get();
+     FormInfoDTO autoFillInfo = formService.getFormInfo(user);
+     return Response.success("Autofill fields", autoFillInfo);
+   }
 
     // Clinics endpoints
     @GetMapping("/clinics")

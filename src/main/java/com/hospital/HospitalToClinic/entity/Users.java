@@ -1,4 +1,5 @@
 package com.hospital.HospitalToClinic.entity;
+import jakarta.annotation.Nullable;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -31,4 +32,12 @@ public class Users {
 
     @Column(nullable = false, length = 30)
     private String role;
+
+    @Column(nullable = false)
+    private String prNo;
+
+    @Column(nullable = false)
+    private String HPCSA_NUM;
+
+
 }
