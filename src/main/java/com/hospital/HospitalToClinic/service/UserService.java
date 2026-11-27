@@ -4,10 +4,9 @@ import com.hospital.HospitalToClinic.dto.LoginReqDTO;
 import com.hospital.HospitalToClinic.dto.LoginResponseDTO;
 import com.hospital.HospitalToClinic.entity.UserRepo;
 import com.hospital.HospitalToClinic.entity.Users;
-import com.hospital.HospitalToClinic.exeptions.ConflictException;
-import com.hospital.HospitalToClinic.exeptions.NotFoundException;
-import com.hospital.HospitalToClinic.response.Response;
 import com.hospital.HospitalToClinic.security.JwtUtil;
+import com.hospital.HospitalToClinic.security.TokenBlacklistService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -25,6 +24,8 @@ public class UserService {
     @Autowired
     private JwtUtil jwtUtil;
 
+    @Autowired
+    private TokenBlacklistService blacklistService;
 
     public LoginResponseDTO getUser(LoginReqDTO request) {
 
@@ -45,4 +46,17 @@ public class UserService {
 
     }
 
+    public boolean logoutUser(HttpServletRequest request) {
+
+        String authHeader = request.getHeader("Authorization");
+
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            return false;
+        }
+
+        String token = authHeader.substring(7);
+        blacklistService.blacklist(token);
+        return true;
+
+    }
 }

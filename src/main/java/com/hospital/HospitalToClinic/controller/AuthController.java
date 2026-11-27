@@ -1,12 +1,15 @@
 package com.hospital.HospitalToClinic.controller;
 import com.hospital.HospitalToClinic.dto.LoginReqDTO;
 import com.hospital.HospitalToClinic.dto.LoginResponseDTO;
-import com.hospital.HospitalToClinic.entity.Users;
 import com.hospital.HospitalToClinic.response.Response;
 import com.hospital.HospitalToClinic.service.UserService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -24,9 +27,14 @@ public class AuthController {
     }
 
     @PostMapping("/logout")
-    public Response<Users> registerUser(@RequestBody Users user) {
+    public ResponseEntity< Response <Void> >logoutUser(HttpServletRequest request) {
 
-      return null;
+      boolean isBearertokenPresent = userService.logoutUser(request);
+
+      if(!isBearertokenPresent){
+          return ResponseEntity.badRequest().body(Response.error(400, "Missing bearer token");
+      }
+      return ResponseEntity.ok(Response.success("Logged out successfully", null));
 
     }
 //    @PostMapping("/form")
