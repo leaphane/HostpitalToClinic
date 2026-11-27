@@ -25,17 +25,7 @@ public class UserService {
     @Autowired
     private JwtUtil jwtUtil;
 
-    public Users registerUser(Users user) {
 
-        if (userRepo.existsByUsername(user.getUsername()).isPresent()) {
-
-            throw new ConflictException("User already exists");
-
-        }
-        return userRepo.save(new Users(user.getUsername(), user.getName(), user.getUsername(), user.getEmail(),
-                encoder.encode(user.getPasswordHash()), user.getRole()));// check how the body looks???
-
-    }
     public LoginResponseDTO getUser(LoginReqDTO request) {
 
         String username = request.getUsername();

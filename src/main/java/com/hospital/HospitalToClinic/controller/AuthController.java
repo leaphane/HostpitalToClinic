@@ -1,15 +1,11 @@
 package com.hospital.HospitalToClinic.controller;
-
-import com.hospital.HospitalToClinic.dto.FormInfoDTO;
 import com.hospital.HospitalToClinic.dto.LoginReqDTO;
 import com.hospital.HospitalToClinic.dto.LoginResponseDTO;
-import com.hospital.HospitalToClinic.entity.UserRepo;
 import com.hospital.HospitalToClinic.entity.Users;
-import com.hospital.HospitalToClinic.exeptions.ConflictException;
 import com.hospital.HospitalToClinic.response.Response;
 import com.hospital.HospitalToClinic.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -17,30 +13,21 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     @Autowired
-    private UserRepo userRepo;
-
-    @Autowired
-    private PasswordEncoder encoder;
-
-    @Autowired
     private UserService userService;
 
-
     @PostMapping("/login")
-    public Response<LoginResponseDTO> loginUser(@RequestBody LoginReqDTO loginReq) {
+    public Response<LoginResponseDTO> loginUser(@RequestBody @Valid LoginReqDTO loginReq) {
 
         LoginResponseDTO loginResponse =  userService.getUser(loginReq);
 
         return Response.success("User logged in successfully", loginResponse);// i don't think that is it neccessry to return but check during testing
     }
 
-
     @PostMapping("/logout")
-    public Response<Users> registerUser(@RequestBody Users user) throws ConflictException {
+    public Response<Users> registerUser(@RequestBody Users user) {
 
-        Users newUser = userService.registerUser(user);
+      return null;
 
-        return Response.success("User Registered successfully", newUser);
     }
 //    @PostMapping("/form")
 //    public Response<FormInfoDTO> reffInfo(@RequestBody FormInfoDTO formInfoDTO )//specific queue for each clinic appointment and the clinic the pharmarcy and the what what control within the hospital

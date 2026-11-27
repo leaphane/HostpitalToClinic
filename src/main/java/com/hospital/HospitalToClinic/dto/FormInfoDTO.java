@@ -1,5 +1,6 @@
 package com.hospital.HospitalToClinic.dto;
 
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 

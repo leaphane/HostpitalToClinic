@@ -16,8 +16,8 @@ public class ExceptionsHandler {
         return Response.error(404, ex.getMessage());
 
     }
-    @ExceptionHandler(ConflictException.class)
-    public Response<String> conflictingCategory(ConflictException ex){
+    @ExceptionHandler(UserConflictException.class)
+    public Response<String> conflictingCategory(UserConflictException ex){
         return Response.error(409, ex.getMessage());
     }
 
