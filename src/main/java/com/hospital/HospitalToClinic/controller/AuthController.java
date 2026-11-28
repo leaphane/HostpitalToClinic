@@ -37,12 +37,7 @@ public class AuthController {
 
     }
     //if there is no straightforward simple way to get the user's  role, then use authentication to get the user and then quiry their role
-//
-
 
 // and add for an instance like this one where i had multiple appointment dates
-
-
-//the other department's repoonsibility could be that they make sure that they nhave the medication instock to send to the hospital
 
 }

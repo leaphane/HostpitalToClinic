@@ -10,7 +10,7 @@ public class NotificationService {
     public void sendNotification(String topic, String message) {
 
         Unirest.post("https://ntfy.sh/" + topic)
-                .header("Title", "Refferal Notification")
+                .header("Title", "Referral Notification")
                 .body(message)
                 .asEmpty();
     }

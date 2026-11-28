@@ -25,35 +25,35 @@ public class FormInfoDTO {
 
     @NotBlank(message = "Patient contact number is required")
     @Pattern(
-            regexp = "^\\+?[0-9]{9,15}$",
+            regexp =  "^[0-9]{10}$",
             message = "Enter a valid contact number"
     )
     private String patient_contactNo;
 
     @NotBlank(message = "Healthcare professional name is required")
-    private String healthcare_professional_name;//db// immidiatly after log in this fields should be filled
+    private String healthcare_professional_name;
 
     @NotBlank(message = "Hospital name is required")
     private String hospital_name;
 
     @NotBlank(message = "Hospital contact number is required")
     @Pattern(
-            regexp = "^\\+?[0-9]{9,15}$",
+            regexp =  "^[0-9]{10}$",
             message = "Enter a valid hospital contact number"
     )
-    private String hospital_contactNo;//endpoint
+    private String hospital_contactNo;
 
     @NotBlank
-    private String HPCSA_SANC_No;//db
+    private String HPCSA_SANC_No;
     @NotBlank
     private String Received_TreatmentOrMedication;
     @NonNull
     @FutureOrPresent
-    private LocalDateTime date;//dt now
+    private LocalDateTime date;
     @NotBlank
-    private String prNo;//db
+    private String prNo;
     @NotBlank
-    private String receivingFacility;//list
+    private String receivingFacility;
     @NotBlank
     private String reqMedicineOrTreatment;
 

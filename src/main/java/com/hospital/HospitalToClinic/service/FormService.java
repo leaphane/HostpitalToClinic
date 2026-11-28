@@ -17,7 +17,7 @@ public class FormService {
         String topic = formInfoDTO.getHospital_name() + "refNotif";
         notifications.sendNotification(topic, hospitalDepMsg);
 
-        String clinicMsg = notifications.hospitalDep(formInfoDTO);
+        String clinicMsg = notifications.msgToClinic(formInfoDTO);
         String clinicTopic = formInfoDTO.getReceivingFacility() + "refNotif";
         notifications.sendNotification(clinicTopic, clinicMsg);
     }

@@ -33,3 +33,5 @@ build/
 .vscode/
 ### Security
 /src/main/resources/.env
+### Application properties
+/src/main/resources/application.properties
