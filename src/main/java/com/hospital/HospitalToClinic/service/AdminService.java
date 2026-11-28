@@ -26,7 +26,7 @@ public class AdminService {
 
         }
         return userRepo.save(new Users(user.getUsername(), user.getName(), user.getUsername(), user.getEmail(),
-                encoder.encode(user.getPasswordHash()), user.getRole()));// check how the body looks???
+                encoder.encode(user.getPasswordHash()), user.getRole(), user.getPrNo(), user.getHPCSA_NUM()));// check how the body looks???
 
     }
 }

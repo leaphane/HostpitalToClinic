@@ -26,5 +26,6 @@ public class AdminController {
         return Response.success("User Registered successfully", newUser);
     }
     //delete
+
     //update
 }

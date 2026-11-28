@@ -23,7 +23,7 @@ public class HealthcareController {
 
     @Autowired
     private FormService formService;
-    // Forms endpoints
+
     @Autowired
     private UserRepo userRepo;
 
@@ -54,4 +54,4 @@ public class HealthcareController {
         return Response.success("Hospital names", clinicService.getHospitalNames());
     }
 
-}//you gonna use the dlq to trigger a retry and have a timer for how long the msg sits there without being consumed then we gonna have a neflify notify now
+}//you gonna use the dlq to trigger a retry and have a timer for how long the msg sits there without being consumed then we gonna have a notify msg
