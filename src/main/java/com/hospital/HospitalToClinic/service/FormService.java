@@ -1,14 +1,25 @@
 package com.hospital.HospitalToClinic.service;
 
+import com.hospital.HospitalToClinic.Alerts.NotificationService;
 import com.hospital.HospitalToClinic.dto.FormInfoDTO;
 import com.hospital.HospitalToClinic.entity.Users;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
 public class FormService {
+    @Autowired
+    private NotificationService notifications;
 
     public void sendFormInfo(FormInfoDTO formInfoDTO) {
-        //this method will be doing the queue thing
+
+        String hospitalDepMsg = notifications.hospitalDep(formInfoDTO);
+        String topic = formInfoDTO.getHospital_name() + "refNotif";
+        notifications.sendNotification(topic, hospitalDepMsg);
+
+        String clinicMsg = notifications.hospitalDep(formInfoDTO);
+        String clinicTopic = formInfoDTO.getReceivingFacility() + "refNotif";
+        notifications.sendNotification(clinicTopic, clinicMsg);
     }
 
     public FormInfoDTO getFormInfo(Users user) {
