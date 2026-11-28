@@ -33,10 +33,10 @@ public class AdminService {
 
     public void deleteUser(String username) {
 
-        if(userRepo.findByUsername(username).isPresent()){
-            userRepo.deleteByUsername(username);
+        if (userRepo.findByUsername(username).isEmpty()) {
+            throw new UserNotFoundException("Username does not exist");
         }
-        throw new UserNotFoundException("Username does not exist");
 
+        userRepo.deleteByUsername(username);
     }
 }
