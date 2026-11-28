@@ -1,0 +1,62 @@
+package com.hospital.HospitalToClinic.Alerts;
+
+import com.hospital.HospitalToClinic.dto.FormInfoDTO;
+import org.springframework.stereotype.Service;
+
+@Service
+public class NotificationService {
+
+    public void sendNotification(String topic, String message) {
+
+        Unirest.post("https://ntfy.sh/" + topic)
+                .header("Title", "Microservice Alert")
+                .body(message)
+                .asEmpty();
+    }
+    public String hospitalDep(FormInfoDTO formDTO) {
+
+        return """
+            NEW PATIENT REFERRAL
+
+            Clinic: %s
+
+            Required Medication/Treatment: %s
+
+            Referring Doctor:
+            Name: %s
+            HPCSA/SANC Number: %s
+            Practice Number: %s
+            """.formatted(
+                formDTO.getReceivingFacility(),
+                formDTO.getReqMedicineOrTreatment(),
+                formDTO.getHealthcare_professional_name(),
+                formDTO.getHPCSA_SANC_No(),
+                formDTO.getPrNo()
+        );
+    }
+    public String msgToClinic(FormInfoDTO formDTO) {
+
+        return """
+            NEW PATIENT REFERRAL
+
+            Hospital: %s
+
+            Required Medication/Treatment: %s
+
+            Referring Doctor:
+            Name: %s
+            HPCSA/SANC Number: %s
+            Practice Number: %s
+            Date: %s
+            """.formatted(
+                formDTO.getHospital_name(),
+                formDTO.getReqMedicineOrTreatment(),
+                formDTO.getHealthcare_professional_name(),
+                formDTO.getHPCSA_SANC_No(),
+                formDTO.getPrNo(),
+                formDTO.getDate()
+        );
+    }
+
+
+}
