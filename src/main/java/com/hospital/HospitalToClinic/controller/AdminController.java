@@ -5,10 +5,8 @@ import com.hospital.HospitalToClinic.exeptions.UserConflictException;
 import com.hospital.HospitalToClinic.response.Response;
 import com.hospital.HospitalToClinic.service.AdminService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/admin")
@@ -26,6 +24,10 @@ public class AdminController {
         return Response.success("User Registered successfully", newUser);
     }
     //delete
-
+    @DeleteMapping("/delete")
+    public ResponseEntity<Response<Void>> deleteUser(@RequestBody String username){
+         adminService.deleteUser(username);
+         return ResponseEntity.noContent().build();
+    }
     //update
 }

@@ -10,8 +10,8 @@ import java.io.IOException;
 @RestControllerAdvice
 public class ExceptionsHandler {
 
-    @ExceptionHandler(NotFoundException.class)
-    public Response<String> categoryNotFound(NotFoundException ex){
+    @ExceptionHandler(UserNotFoundException.class)
+    public Response<String> categoryNotFound(UserNotFoundException ex){
 
         return Response.error(404, ex.getMessage());
 
