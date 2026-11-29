@@ -17,8 +17,8 @@ public class ExceptionsHandler {
 
     }
     @ExceptionHandler(UserConflictException.class)
-    public Response<String> conflictingCategory(UserConflictException ex){
-        return Response.error(409, ex.getMessage());
+    public ResponseEntity<Response<String>> conflictingCategory(UserConflictException ex){
+        return ResponseEntity.status(409).body(Response.error(409, ex.getMessage()));
     }
 
     @ExceptionHandler(BadCredentialsException.class)

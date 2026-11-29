@@ -18,7 +18,7 @@ public class AuthController {
     private UserService userService;
 
     @PostMapping("/login")
-    public Response<LoginResponseDTO> loginUser(@RequestBody @Valid LoginReqDTO loginReq) {
+    public Response<LoginResponseDTO> loginUser(@Valid @RequestBody LoginReqDTO loginReq) {
 
         LoginResponseDTO loginResponse =  userService.getUser(loginReq);
 

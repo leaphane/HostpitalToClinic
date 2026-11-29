@@ -4,11 +4,14 @@ import com.hospital.HospitalToClinic.entity.Users;
 import com.hospital.HospitalToClinic.exeptions.UserConflictException;
 import com.hospital.HospitalToClinic.response.Response;
 import com.hospital.HospitalToClinic.service.AdminService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
+@PreAuthorize("hasRole('ADMIN')")
 @RequestMapping("/api/admin")
 public class AdminController {
 
@@ -17,7 +20,7 @@ public class AdminController {
 
     //register
     @PostMapping("/register")
-    public Response<Users> registerUser(@RequestBody Users user) throws UserConflictException {
+    public Response<Users> registerUser(@Valid @RequestBody Users user) throws UserConflictException {
 
         Users newUser = adminService.registerUser(user);
 
