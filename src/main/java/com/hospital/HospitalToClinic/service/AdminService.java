@@ -1,5 +1,6 @@
 package com.hospital.HospitalToClinic.service;
 
+import com.hospital.HospitalToClinic.dto.UpdateDTO;
 import com.hospital.HospitalToClinic.entity.UserRepo;
 import com.hospital.HospitalToClinic.entity.Users;
 import com.hospital.HospitalToClinic.exeptions.UserConflictException;
@@ -21,7 +22,7 @@ public class AdminService {
 
     public Users registerUser(Users user) {
 
-        if (userRepo.existsByUsername(user.getUsername()).isPresent()) {
+        if (userRepo.existsByUsername(user.getUsername())) {
 
             throw new UserConflictException("User already exists");
 
@@ -38,5 +39,26 @@ public class AdminService {
         }
 
         userRepo.deleteByUsername(username);
+    }
+    public void updateUser(String username, UpdateDTO request) {
+
+        Users existingUser = userRepo.findByUsername(username)
+                .orElseThrow(() -> new UserNotFoundException("Username does not exist"));
+
+        if (request.getSurname() != null) {
+            existingUser.setSurname(request.getSurname());
+        }
+
+        if (request.getEmail() != null) {
+            existingUser.setEmail(request.getEmail());
+        }
+
+        if (request.getPassword() != null) {
+            existingUser.setPasswordHash(
+                    encoder.encode(request.getPassword())
+            );
+        }
+
+        userRepo.save(existingUser);
     }
 }

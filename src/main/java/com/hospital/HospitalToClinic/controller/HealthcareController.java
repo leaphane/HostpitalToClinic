@@ -33,7 +33,7 @@ public class HealthcareController {
     private Response<Void> formInfo(@RequestBody @Valid FormInfoDTO formInfoDTO)
     {
         formService.sendFormInfo(formInfoDTO);
-        return Response.success("Refferal sent", null);
+        return Response.success("Referral sent", null);
     }
    @GetMapping("/form")
    private Response<FormInfoDTO> autoFillFields(Neo4jProperties.Authentication authentication)

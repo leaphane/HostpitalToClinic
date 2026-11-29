@@ -6,6 +6,6 @@ import java.util.Optional;
 @Repository
 public interface UserRepo extends JpaRepository<Users, Long> {
     Optional<Users> findByUsername(String username);
-    Optional<Boolean> existsByUsername(String username);
+    boolean existsByUsername(String username);
     void deleteByUsername(String username);
 }

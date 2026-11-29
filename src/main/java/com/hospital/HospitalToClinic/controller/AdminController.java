@@ -1,9 +1,11 @@
 package com.hospital.HospitalToClinic.controller;
 
+import com.hospital.HospitalToClinic.dto.UpdateDTO;
 import com.hospital.HospitalToClinic.entity.Users;
 import com.hospital.HospitalToClinic.exeptions.UserConflictException;
 import com.hospital.HospitalToClinic.response.Response;
 import com.hospital.HospitalToClinic.service.AdminService;
+import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -27,10 +29,20 @@ public class AdminController {
         return Response.success("User Registered successfully", newUser);
     }
     //delete
-    @DeleteMapping("/delete")
-    public ResponseEntity<Response<Void>> deleteUser(@RequestBody String username){
+    @Transactional
+    @DeleteMapping("/delete/{username}")
+    public ResponseEntity<Response<Void>> deleteUser(@PathVariable String username){
          adminService.deleteUser(username);
          return ResponseEntity.noContent().build();
     }
     //update
+    @PatchMapping("/update/{username}")
+    public ResponseEntity<String> updateUser(
+            @PathVariable String username,
+        @RequestBody UpdateDTO request) {
+
+        adminService.updateUser(username, request);
+
+        return ResponseEntity.ok("User updated successfully");
+    }
 }
