@@ -8,8 +8,7 @@ import com.hospital.HospitalToClinic.service.ClinicService;
 import com.hospital.HospitalToClinic.service.FormService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.neo4j.Neo4jProperties;
-import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
@@ -17,7 +16,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/healthcare")
-@PreAuthorize("hasRole('DOCTOR')")
+@CrossOrigin("http://127.0.0.1:5500")
 public class HealthcareController {
 
     @Autowired
@@ -30,15 +29,15 @@ public class HealthcareController {
     private UserRepo userRepo;
 
     @PostMapping("/form")
-    private Response<Void> formInfo(@RequestBody @Valid FormInfoDTO formInfoDTO)
+    private Response<Void> formInfo(@Valid @RequestBody FormInfoDTO formInfoDTO)
     {
         formService.sendFormInfo(formInfoDTO);
         return Response.success("Referral sent", null);
     }
    @GetMapping("/form")
-   private Response<FormInfoDTO> autoFillFields(Neo4jProperties.Authentication authentication)
+   private Response<FormInfoDTO> autoFillFields(Authentication authentication)
    {
-     Users user = userRepo.findByUsername(authentication.getUsername()).get();
+     Users user = userRepo.findByUsername(authentication.getName()).get();
      FormInfoDTO autoFillInfo = formService.getFormInfo(user);
      return Response.success("Autofill fields", autoFillInfo);
    }
@@ -56,4 +55,4 @@ public class HealthcareController {
         return Response.success("Hospital names", clinicService.getHospitalNames());
     }
 
-}//you gonna use the dlq to trigger a retry and have a timer for how long the msg sits there without being consumed then we gonna have a notify msg
+}

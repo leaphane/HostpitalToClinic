@@ -3,12 +3,15 @@ package com.hospital.HospitalToClinic.dto;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import lombok.NonNull;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+
 
 @AllArgsConstructor
 @Data
+@NoArgsConstructor
 public class FormInfoDTO {
 
     @NotBlank(message = "Patient name is required")
@@ -21,7 +24,7 @@ public class FormInfoDTO {
 
     @NotNull(message = "Patient date of birth is required")
     @Past(message = "Date of birth must be in the past")
-    private LocalDateTime patient_DOB;
+    private LocalDate patient_DOB;
 
     @NotBlank(message = "Patient contact number is required")
     @Pattern(
@@ -46,10 +49,10 @@ public class FormInfoDTO {
     @NotBlank
     private String HPCSA_SANC_No;
     @NotBlank
-    private String Received_TreatmentOrMedication;
+    private String received_TreatmentOrMedication;
     @NonNull
     @FutureOrPresent
-    private LocalDateTime date;
+    private LocalDate date;
     @NotBlank
     private String prNo;
     @NotBlank

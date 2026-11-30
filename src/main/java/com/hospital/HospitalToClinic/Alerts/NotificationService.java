@@ -41,6 +41,8 @@ public class NotificationService {
             NEW PATIENT REFERRAL
 
             Hospital: %s
+            
+            Received treatment: %s
 
             Required Medication/Treatment: %s
 
@@ -48,10 +50,13 @@ public class NotificationService {
             Name: %s
             HPCSA/SANC Number: %s
             Practice Number: %s
+            
             Date: %s
+           
             """.formatted(
                 formDTO.getHospital_name(),
                 formDTO.getReqMedicineOrTreatment(),
+                formDTO.getReceived_TreatmentOrMedication(),
                 formDTO.getHealthcare_professional_name(),
                 formDTO.getHPCSA_SANC_No(),
                 formDTO.getPrNo(),

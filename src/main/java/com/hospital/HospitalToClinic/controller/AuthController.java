@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
+@CrossOrigin("http://127.0.0.1:5500")
 public class AuthController {
 
     @Autowired
@@ -36,8 +37,5 @@ public class AuthController {
       return ResponseEntity.ok(Response.success("Logged out successfully", null));
 
     }
-    //if there is no straightforward simple way to get the user's  role, then use authentication to get the user and then quiry their role
-
-// and add for an instance like this one where i had multiple appointment dates
 
 }
