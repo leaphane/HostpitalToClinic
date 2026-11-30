@@ -9,6 +9,7 @@ public class HospitalToClinicApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(HospitalToClinicApplication.class, args);
+
 	}
 
 }

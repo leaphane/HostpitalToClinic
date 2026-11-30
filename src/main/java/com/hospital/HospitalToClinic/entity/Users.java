@@ -33,10 +33,10 @@ public class Users {
     @Column(nullable = false, length = 30)
     private String role;
 
-    @Column(nullable = false)
+    @Column(nullable = true)
     private String prNo;
 
-    @Column(nullable = false)
+    @Column(nullable = true)
     private String HPCSA_NUM;
 
 
