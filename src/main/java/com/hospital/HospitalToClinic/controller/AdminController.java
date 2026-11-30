@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @PreAuthorize("hasRole('ADMIN')")
 @RequestMapping("/api/admin")
-@CrossOrigin("http://127.0.0.1:5500")
+@CrossOrigin(origins = "*")
 public class AdminController {
 
     @Autowired
