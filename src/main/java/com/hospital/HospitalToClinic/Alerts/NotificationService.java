@@ -13,6 +13,7 @@ public class NotificationService {
                 .header("Title", "Referral Notification")
                 .body(message)
                 .asEmpty();
+        System.out.println("3. NTFY LOGIC COMPLETED");
     }
     public String hospitalDep(FormInfoDTO formDTO) {
 
