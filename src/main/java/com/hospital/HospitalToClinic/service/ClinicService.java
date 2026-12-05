@@ -12,7 +12,7 @@ public class ClinicService {
 
     public List<String> getClinicNames() throws IOException {
 
-        return new ClassPathResource("data/pta_west_public_clinics.csv")
+        return new ClassPathResource("pta_west_public_clinics.csv")
                 .getContentAsString(StandardCharsets.UTF_8)
                 .lines()
                 .skip(1)
@@ -22,7 +22,7 @@ public class ClinicService {
     }
 
     public List<String> getHospitalNames() throws IOException {
-        return new ClassPathResource("data/pta_west_public_hospitals.csv")
+        return new ClassPathResource("pta_west_public_hospitals.csv")
                 .getContentAsString(StandardCharsets.UTF_8)
                 .lines()
                 .skip(1)
